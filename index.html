@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PESONA | Media Pembelajaran Bahasa Indonesia Kelas VIII</title>
-<meta name="description" content="PESONA (Pesan • Slogan • Poster): media pembelajaran interaktif Bahasa Indonesia kelas VIII tentang teks iklan, slogan, dan poster.">
+<title>KLIKASA | Media Pembelajaran Bahasa Indonesia Kelas VIII</title>
+<meta name="description" content="KLIKASA, gabungan kesan digital, kreativitas, dan bahasa: media pembelajaran interaktif Bahasa Indonesia kelas VIII tentang teks iklan, slogan, dan poster.">
 <meta name="theme-color" content="#080807">
-<meta property="og:title" content="PESONA">
+<meta property="og:title" content="KLIKASA">
 <meta property="og:description" content="Media pembelajaran interaktif Bahasa Indonesia kelas VIII.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23e0a800'/%3E%3Ctext x='50' y='68' font-family='sans-serif' font-size='58' font-weight='bold' fill='white' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap">
@@ -223,7 +223,7 @@ html.dmopen{overflow:hidden}
 .hero{position:relative;z-index:1}
 }
 
-/* ===== PESONA ===== */
+/* ===== KLIKASA ===== */
 .eb{margin:0 0 14px;color:var(--soft);font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:.85rem}
 .hl{width:100%;max-width:860px}
 .pn,.mem,.step{position:relative;padding:22px 24px;border:1px solid var(--line);border-radius:22px;background:var(--glass);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
@@ -329,7 +329,7 @@ body.editing .lkn{display:block}
 <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
 <script>
 const D={
-site:{judul:"PESONA",sub:"PESAN • SLOGAN • POSTER",arti:"Nama yang sederhana, mudah diingat, dan langsung berkaitan dengan materi pembelajaran.",logo:""},ex:{},al:{},
+site:{judul:"KLIKASA",sub:"PESAN • SLOGAN • POSTER",arti:"Gabungan kesan digital, kreativitas, dan bahasa.",logo:""},ex:{},al:{},
 hero:{eb:"Website Pembelajaran Interaktif Bahasa Indonesia Kelas VIII",sapa:"Halo, teman-teman! Yuk belajar membuat iklan, slogan, dan poster sambil bermain!",judul:"Selamat Datang di Media Pembelajaran Interaktif Bahasa Indonesia Kelas VIII!",deskripsi:"Media pembelajaran ini membantu peserta didik kelas VIII SMP/MTs memahami, mengidentifikasi, dan membuat teks iklan, slogan, dan poster melalui website interaktif dan flipbook digital. Mari belajar menyampaikan gagasan, pikiran, dan pesan secara kreatif!"},
 stat:[{k:"sub",l:"Submateri",s:"Topik yang dipelajari"},{k:"tuj",l:"Tujuan",s:"Capaian pembelajaran"},{k:"lan",l:"Langkah",s:"Alur belajar"}],
 slogans:["Buanglah sampah pada tempatnya!","Mari menjaga lingkungan agar tetap bersih dan sehat!","Hemat air hari ini, selamatkan bumi esok hari.","Yuk, belajar dengan cara yang seru!"],
@@ -463,9 +463,10 @@ const ADMIN_EMAIL="";
 const DOC="katalab/konten",COL="katalab_berkas",COL2="katalab_nilai";
 let MU=null;try{MU=JSON.parse(localStorage.katalab_murid||"null")}catch(e){}
 const JW={};let HS=null,svT,NV=[],nvU=null;
+const fsErr=x=>{const c=x&&x.code||"";return c=="data-terlalu-besar"?"Data terlalu besar. Kurangi gambar yang diunggah.":c=="permission-denied"?"Ditolak aturan Firestore. Publish aturan terbaru dan pastikan surel admin sama dengan akun yang masuk.":c=="unauthenticated"?"Belum masuk. Masuk lagi sebagai pengelola.":/not-found|failed-precondition|unavailable/.test(c)?"Database Firestore belum dibuat atau belum aktif di proyek Firebase (bukan Realtime Database).":"Gagal menyimpan ("+(c||"tidak diketahui")+")."};
 const keep=()=>{const y=scrollY;render();scrollTo(0,y)};
 const mChip=()=>admin?"":`<div class="mchip">${MU?`Halo, <b>${esc(MU.nama)}</b> (${esc(MU.kelas)}) <button type="button" class="lnk" data-id>Ganti</button>`:`Namamu belum diisi. <button type="button" class="lnk" data-id>Isi nama dan kelas</button>`}</div>`;
-function mSave(x){if(!MU||!db||admin)return Promise.resolve(false);return db.collection(COL2).doc(MU.id).set(Object.assign({nama:MU.nama,kelas:MU.kelas,catatan:N,ceklis:K,waktu:firebase.firestore.FieldValue.serverTimestamp()},x||{}),{merge:true}).then(()=>true,()=>false)}
+function mSave(x){if(!MU||!db||admin)return Promise.resolve(false);return db.collection(COL2).doc(MU.id).set(Object.assign({nama:MU.nama,kelas:MU.kelas,catatan:N,ceklis:K,waktu:firebase.firestore.FieldValue.serverTimestamp()},x||{}),{merge:true}).then(()=>true,e=>{console.warn("Simpan nilai gagal:",e.code);return false})}
 const mLater=()=>{clearTimeout(svT);svT=setTimeout(()=>mSave(),1500)};
 function mAsk(){if(document.querySelector(".lg-dlg"))return;const d=h("div","lg-dlg");d.innerHTML=`<form class="lg-box"><h3>Halo! Isi dulu, ya</h3><p style="margin:0 0 10px;color:var(--muted)">Namamu dipakai agar nilai dan jawabanmu tersimpan dan bisa dilihat guru.</p><label>Nama lengkap<input name="nama" maxlength="50" autocomplete="name" required value="${esc(MU?MU.nama:"")}"></label><label>Kelas<input name="kelas" maxlength="12" placeholder="Contoh: VIII-A" required value="${esc(MU?MU.kelas:"")}"></label><div class="lg-row"><button type="button" class="lg-x">Nanti saja</button><button type="submit" class="lg-ok">Simpan</button></div></form>`;document.body.append(d);const f=d.querySelector("form");f.elements.nama.focus();
 d.addEventListener("click",ev=>{if(ev.target===d||ev.target.closest(".lg-x"))d.remove()});
@@ -478,7 +479,7 @@ const ok=await mSave({nilai,benar,total:S.length,terbaik:MU.best,percobaan:MU.tr
 HS={nilai,benar,total:S.length,ok};keep();const e=document.querySelector(".hs");if(e)e.scrollIntoView({block:"center",behavior:"smooth"})}
 const ujiHTML=()=>{const S=C.soal||[],kk=x=>String(x.k||"").trim().toLowerCase();let b=E("evl.teks","p")+mChip();
 if(admin)b+=L("soal",(x,i,q)=>`<div class="qz"><p><b>Soal:</b> ${E(q+".q")}</p><p>A. ${E(q+".a")}</p><p>B. ${E(q+".b")}</p><p>C. ${E(q+".c")}</p><p>D. ${E(q+".d")}</p><p><b>Kunci jawaban (tulis a, b, c, atau d):</b> ${E(q+".k")}</p></div>`,"");
-else b+=S.map((x,i)=>`<div class="qz${HS?(JW[i]==kk(x)?" ok":" bad"):""}"><p><b>${i+1}.</b> ${esc(x.q)}</p>${["a","b","c","d"].map(k=>`<label class="qo"><input type="radio" name="s${i}" value="${k}"${JW[i]==k?" checked":""}${HS?" disabled":""}> <span>${k.toUpperCase()}. ${esc(x[k])}</span></label>`).join("")}${HS&&JW[i]!=kk(x)?`<p class="kn">Jawaban benar: ${kk(x).toUpperCase()}</p>`:""}</div>`).join("")+(HS?`<div class="hs"><b>Nilaimu: ${HS.nilai}</b> (${HS.benar} dari ${HS.total} soal benar)<br>${HS.ok?"Nilai sudah dikirim ke guru.":"Nilai belum terkirim ke guru. Periksa sambungan internet lalu coba lagi."}</div><button type="button" class="btn" data-ulang>Coba lagi</button>`:`<button type="button" class="btn" data-kirim>Kirim jawaban</button>`);
+else b+=S.map((x,i)=>`<div class="qz${HS?(JW[i]==kk(x)?" ok":" bad"):""}"><p><b>${i+1}.</b> ${esc(x.q)}</p>${["a","b","c","d"].map(k=>`<label class="qo"><input type="radio" name="s${i}" value="${k}"${JW[i]==k?" checked":""}${HS?" disabled":""}> <span>${k.toUpperCase()}. ${esc(x[k])}</span></label>`).join("")}${HS&&JW[i]!=kk(x)?`<p class="kn">Jawaban benar: ${kk(x).toUpperCase()}</p>`:""}</div>`).join("")+(HS?`<div class="hs"><b>Nilaimu: ${HS.nilai}</b> (${HS.benar} dari ${HS.total} soal benar)<br>${HS.ok?"Nilai sudah dikirim ke guru.":"Nilai belum terkirim ke guru. Periksa internet, lalu coba lagi."}</div><button type="button" class="btn" data-ulang>Coba lagi</button>`:`<button type="button" class="btn" data-kirim>Kirim jawaban</button>`);
 return`<div class="pn"><h3>Uji Pemahaman</h3>${b}</div>`};
 $("#root").addEventListener("change",e=>{const n=e.target.name;if(/^s\d+$/.test(n))JW[+n.slice(1)]=e.target.value});
 const fmtT=s=>s&&s.toDate?s.toDate().toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"}):"-";
@@ -489,7 +490,7 @@ function nvDraw(){const b=$("#nilaiBox");if(!b)return;if(!db){b.innerHTML="<p>Fi
 if(!NV){b.innerHTML=`<p>Data belum bisa dibaca. Periksa aturan Firestore untuk koleksi ${COL2} dan pastikan kamu masuk sebagai pengelola.</p>`;return}
 const R=[...NV].sort((a,c)=>String(a.kelas||"").localeCompare(String(c.kelas||""))||String(a.nama||"").localeCompare(String(c.nama||""))),sc=R.filter(r=>r.nilai!=null),avg=sc.length?Math.round(sc.reduce((s,r)=>s+r.nilai,0)/sc.length):"-";
 b.innerHTML=`<p>${R.length} murid terdaftar · ${sc.length} sudah mengerjakan uji · rata-rata nilai terbaru: <b>${avg}</b></p><div class="tbw"><table class="nt"><thead><tr><th>Nama</th><th>Kelas</th><th>Nilai</th><th>Terbaik</th><th>Percobaan</th><th>Terakhir</th><th></th></tr></thead><tbody>${R.map(r=>`<tr><td>${esc(r.nama)}</td><td>${esc(r.kelas)}</td><td>${r.nilai??"-"}</td><td>${r.terbaik??"-"}</td><td>${r.percobaan??0}</td><td>${fmtT(r.waktu)}</td><td><button type="button" class="lnk" data-dt="${esc(r.id)}">Detail</button></td></tr><tr class="dtr" id="dt-${esc(r.id)}" hidden><td colspan="7">${nvDet(r)}</td></tr>`).join("")}</tbody></table></div><button type="button" class="btn" data-csv>Unduh CSV</button>`}
-function nvCsv(){const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"',rows=[["Nama","Kelas","Nilai terbaru","Nilai terbaik","Benar","Total soal","Percobaan","Terakhir"]].concat((NV||[]).map(r=>[r.nama,r.kelas,r.nilai,r.terbaik,r.benar,r.total,r.percobaan,fmtT(r.waktu)])),a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+rows.map(r=>r.map(q).join(",")).join("\n")],{type:"text/csv"}));a.download="nilai-pesona.csv";a.click()}
+function nvCsv(){const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"',rows=[["Nama","Kelas","Nilai terbaru","Nilai terbaik","Benar","Total soal","Percobaan","Terakhir"]].concat((NV||[]).map(r=>[r.nama,r.kelas,r.nilai,r.terbaik,r.benar,r.total,r.percobaan,fmtT(r.waktu)])),a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+rows.map(r=>r.map(q).join(",")).join("\n")],{type:"text/csv"}));a.download="nilai-klikasa.csv";a.click()}
 let upId,upK,tyT,io,tps=[];
 function h(t,c){const e=document.createElement(t);if(c)e.className=c;return e}
 function shrink(file){return new Promise(function(ok,no){var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(function(b){ok({b:b,u:c.toDataURL('image/jpeg',.78)})},'image/jpeg',.78)};im.onerror=no;im.src=rd.result};rd.onerror=no;rd.readAsDataURL(file)})}
@@ -514,7 +515,7 @@ const eva=sec("evaluasi","Evaluasi",`<div class="pn soon"><h3>Latihan Interaktif
 const ref=sec("refleksi","Refleksi",`<div class="pn"><h3>Refleksi Pembelajaran</h3>${mChip()}<p>Jawablah pertanyaan berikut dengan jujur berdasarkan pengalaman belajarmu.</p>${L("ref",(x,i,q)=>`<b>${E(q)}</b><textarea data-n="r${i}" placeholder="Tulis refleksimu di sini">${esc(N["r"+i]||"")}</textarea>`,"num")}</div>`);
 const nil=admin?sec("nilai","Nilai Murid",'<div id="nilaiBox"></div>'):"";
 const pus=sec("referensi","Referensi",`<div class="pn"><h3>Daftar Pustaka</h3>${L("refs",(x,i,q)=>E(q),"num")}</div>`);
-return hero+stats+kel+pen+mate+eva+ref+nil+pus+`<div class="wrap"><footer><span>PESONA</span><span>Media Pembelajaran Bahasa Indonesia Kelas VIII</span></footer></div>`}
+return hero+stats+kel+pen+mate+eva+ref+nil+pus+`<div class="wrap"><footer><span>KLIKASA</span><span>Media Pembelajaran Bahasa Indonesia Kelas VIII</span></footer></div>`}
 const navH=()=>`<nav class="nav" aria-label="Menu utama">${NAV.concat(admin?[["nilai","Nilai Murid"]]:[]).map(([k,n])=>`<a href="#${k}" data-sc>${n}</a>`).join("")}</nav>`;
 function typed(el){clearTimeout(tyT);if(!el)return;const ws=C.slogans.length?C.slogans:[" "];if(RM||admin){el.textContent=ws[0];return}let i=0,j=0,del=0;(function t(){const w=ws[i%ws.length];j+=del?-1:1;el.textContent=w.slice(0,j);let d=del?30:70;if(!del&&j>=w.length){del=1;d=1700}else if(del&&j<=0){del=0;i++;d=300}tyT=setTimeout(t,d)})()}
 function watch(){io&&io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&NAV.some(n=>n[0]==e.target.id))document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"});document.querySelectorAll("#root section[id]").forEach(s=>io.observe(s))}
@@ -530,7 +531,7 @@ function masuk(){if(!auth){toast(/^ISI/.test(FB.apiKey)?"Isi konfigurasi Firebas
 const d=h("div","lg-dlg");d.innerHTML='<form class="lg-box"><h3>Masuk pengelola</h3><label>Surel<input type="email" name="email" autocomplete="username" required></label><label>Kata sandi<input type="password" name="pw" autocomplete="current-password" required></label><p class="lg-err" role="alert"></p><div class="lg-row"><button type="button" class="lg-x">Batal</button><button type="submit" class="lg-ok">Masuk</button></div></form>';document.body.append(d);const f=d.querySelector("form");f.elements.email.focus();
 d.addEventListener("click",ev=>{if(ev.target===d||ev.target.closest(".lg-x"))d.remove()});
 f.addEventListener("submit",async ev=>{ev.preventDefault();const b=f.querySelector(".lg-ok");b.disabled=true;try{const r=await auth.signInWithEmailAndPassword(f.elements.email.value.trim(),f.elements.pw.value);if(ADMIN_EMAIL&&r.user.email!==ADMIN_EMAIL){await auth.signOut();throw 0}d.remove();setAdmin(true);toast("Mode pengelola aktif. Klik teks untuk mengubahnya.")}catch(x){f.querySelector(".lg-err").textContent="Surel atau kata sandi salah.";b.disabled=false}})}
-$("#sv").onclick=async()=>{sync();const b=$("#sv");b.disabled=true;try{const json=JSON.stringify(C);if(json.length>900000)throw{code:"data-terlalu-besar"};await db.doc(DOC).set({json,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});toast("Tersimpan. Pengunjung langsung melihat versi terbaru.")}catch(x){toast(x.code=="data-terlalu-besar"?"Data terlalu besar. Kurangi gambar yang diunggah.":"Gagal menyimpan. Periksa proses masuk dan aturan Firestore.")}b.disabled=false};
+$("#sv").onclick=async()=>{sync();const b=$("#sv");b.disabled=true;try{const json=JSON.stringify(C);if(json.length>900000)throw{code:"data-terlalu-besar"};await db.doc(DOC).set({json,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});toast("Tersimpan. Pengunjung langsung melihat versi terbaru.")}catch(x){toast(fsErr(x))}b.disabled=false};
 $("#ex").onclick=()=>{auth&&auth.signOut();setAdmin(false)};
 $("#vd").onclick=()=>{const u=prompt("Tempel tautan video YouTube:",C.vid.url);if(u!==null){sync();C.vid.url=u.trim();render()}};
 function loadJS(u){return new Promise(r=>{const s=document.createElement("script");s.src=u;s.onload=s.onerror=r;document.head.append(s)})}
