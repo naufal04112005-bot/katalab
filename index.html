@@ -333,6 +333,22 @@ body.editing .ff,body.editing .fb{position:static;transform:none;backface-visibi
 .gl{margin-top:8px;padding:12px 16px;border-radius:12px;background:rgba(255,255,255,.07);border-left:3px solid #e0a800;font-weight:600}
 .evb p[data-p]{white-space:pre-line}
 .evp{display:block;max-width:100%;border-radius:14px;margin:6px 0 14px;background:#222}
+
+/* ===== Galeri Dokumentasi Kecil & Lightbox ===== */
+.list.dkgrid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+@media(max-width:600px){.list.dkgrid{grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}}
+.dkgrid .dk{border-radius:12px}
+.dkgrid .dkp{aspect-ratio:1/1;cursor:zoom-in;transition:transform .2s,opacity .2s}
+.dkgrid .dkp:hover{transform:scale(1.04);opacity:.92}
+.dkgrid .dkph{aspect-ratio:1/1;font-size:.75rem;text-align:center;padding:6px}
+.dkgrid .dk figcaption{padding:6px 8px;font-size:.78rem;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.editing .dkgrid .dk figcaption{white-space:normal;overflow:visible}
+#lb{position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;background:rgba(8,8,7,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:pgin .2s ease both}
+#lb[hidden]{display:none}
+#lb img{max-width:min(92vw,960px);max-height:78vh;border-radius:14px;box-shadow:0 24px 80px rgba(0,0,0,.7);object-fit:contain}
+#lb p{margin:0;color:#e6e4de;font-size:.98rem;text-align:center;max-width:720px}
+#lb .lbx{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));right:16px;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:1.3rem;cursor:pointer}
+#lb .lbx:hover{background:rgba(255,255,255,.22)}
 </style>
 </head>
 <body>
@@ -544,7 +560,7 @@ const eva=sec("evaluasi","Evaluasi",L("evl.blok",(x,i,q)=>`<div class="pn evb"><
 const ref=sec("refleksi","Refleksi",`<div class="pn"><h3>Refleksi Pembelajaran</h3>${mChip()}<p>Jawablah pertanyaan berikut dengan jujur berdasarkan pengalaman belajarmu.</p>${L("ref",(x,i,q)=>`<b>${E(q)}</b><textarea data-n="r${i}" placeholder="Tulis refleksimu di sini">${esc(N["r"+i]||"")}</textarea>`,"num")}</div>`);
 const nil=admin?sec("nilai","Data Murid",'<div id="nilaiBox"></div>'):"";
 const seru=sec("seru","Seru-seruan Yuk! 🎈",`<div class="pn"><h3>Tahukah Kamu?</h3><p>Ketuk kartunya untuk membuka jawabannya!</p>${L("seru.fakta",(x,i,q)=>`<div class="fc"${admin?"":' role="button" tabindex="0"'}><div class="fi"><div class="ff">${E(q+".q")}</div><div class="fb">${E(q+".a")}</div></div></div>`,"g2")}</div><div class="pn"><h3>Pembuat Slogan Kilat</h3><p>Tulis ajakan atau nama produkmu, pilih gayanya, lalu lihat slogan buatan KLIKASA!</p><div class="gen"><input id="gx" maxlength="30" placeholder="Contoh: Hemat Air" aria-label="Nama produk atau ajakan"><div class="gs">${[["ajak","Mengajak"],["lucu","Lucu"],["keren","Keren"]].map(([k,n])=>`<button type="button" class="gchip${GS==k?" on":""}" data-gs="${k}">${n}</button>`).join("")}</div><button type="button" class="btn" data-gen>Buat slogan!</button><div id="gout"></div></div></div>`);
-const tentang=sec("tentang","Tentang",`<div class="pn"><h3>Nama Kelompok</h3><p>${E("tt.nama","b")}</p>${E("tt.ket","p")}</div><h3 style="margin:28px 0 14px">Anggota dan Tugas</h3>${L("tt.anggota",(x,i,q)=>`<div class="mem">${x.f?imgH(x.f,"avp"):`<div class="av">${esc((x.n||"?")[0])}</div>`}<b>${E(q+".n")}</b><div class="tgs">${E(q+".t")}</div>${admin?`<button type="button" class="lnk" data-foto="${q}.f">${x.f?"Ganti foto":"Unggah foto"}</button>`:""}</div>`,"grid3")}<h3 style="margin:28px 0 14px">Dokumentasi</h3>${L("tt.dok",(x,i,q)=>`<figure class="dk">${x.f?imgH(x.f,"dkp"):`<div class="dkph">Belum ada foto</div>`}<figcaption>${E(q+".c")}</figcaption>${admin?`<button type="button" class="lnk" data-foto="${q}.f">${x.f?"Ganti foto":"Unggah foto"}</button>`:""}</figure>`,"grid3")}`);
+const tentang=sec("tentang","Tentang",`<div class="pn"><h3>Nama Kelompok</h3><p>${E("tt.nama","b")}</p>${E("tt.ket","p")}</div><h3 style="margin:28px 0 14px">Anggota dan Tugas</h3>${L("tt.anggota",(x,i,q)=>`<div class="mem">${x.f?imgH(x.f,"avp"):`<div class="av">${esc((x.n||"?")[0])}</div>`}<b>${E(q+".n")}</b><div class="tgs">${E(q+".t")}</div>${admin?`<button type="button" class="lnk" data-foto="${q}.f">${x.f?"Ganti foto":"Unggah foto"}</button>`:""}</div>`,"grid3")}<h3 style="margin:28px 0 14px">Dokumentasi</h3>${L("tt.dok",(x,i,q)=>`<figure class="dk">${x.f?`<img class="dkp" data-fid="${esc(x.f)}"${FC[x.f]?` src="${FC[x.f]}"`:""} alt="${esc(x.c||"")}" data-lb="${i}">`:`<div class="dkph">Belum ada foto</div>`}<figcaption>${E(q+".c")}</figcaption>${admin?`<button type="button" class="lnk" data-foto="${q}.f">${x.f?"Ganti foto":"Unggah foto"}</button>`:""}</figure>`,"dkgrid")}`);
 const pus=sec("referensi","Referensi",`<div class="pn"><h3>Daftar Pustaka</h3>${L("refs",(x,i,q)=>E(q),"num")}</div>`);
 return hero+stats+seru+pen+mate+eva+ref+nil+tentang+pus+`<div class="wrap"><footer><span>KLIKASA</span><span>Media Pembelajaran Bahasa Indonesia Kelas VIII</span></footer></div>`}
 const navH=()=>`<nav class="nav" aria-label="Menu utama">${NAV.concat(admin?[["nilai","Data Murid"]]:[]).map(([k,n])=>`<a href="#${k}" data-sc>${n}</a>`).join("")}</nav>`;
@@ -569,6 +585,13 @@ function loadJS(u){return new Promise(r=>{const s=document.createElement("script
 async function initFB(){if(/^ISI/.test(FB.apiKey))return;const b="https://www.gstatic.com/firebasejs/10.14.1/firebase-";for(const m of["app","auth","firestore"])await loadJS(b+m+"-compat.js");if(!window.firebase){toast("Firebase tidak dapat dimuat (cek internet atau pemblokir iklan).");return}firebase.initializeApp(FB);auth=firebase.auth();db=firebase.firestore();loadFotos();let last="";db.doc(DOC).onSnapshot(s=>{if(!s.exists)return;const j=s.data().json;if(!j||j===last||admin)return;last=j;try{C=merge(D,JSON.parse(j));render()}catch(e){}},e=>console.warn("Firestore:",e.code))}
 (function(){const c=$("#stars"),x=c.getContext("2d"),d=Math.min(devicePixelRatio||1,2);let w,hh,st=[];function sz(){w=innerWidth;hh=innerHeight;c.width=w*d;c.height=hh*d;x.setTransform(d,0,0,d,0,0);st=Array.from({length:Math.round(w*hh/8000)},()=>({x:Math.random()*w,y:Math.random()*hh,r:Math.random()*1.2+.25,p:Math.random()*6}))}function fr(t){x.clearRect(0,0,w,hh);x.fillStyle="#fff4d6";st.forEach(s=>{x.globalAlpha=RM?.5:.3+.45*Math.sin(t/1400+s.p);x.beginPath();x.arc(s.x,s.y,s.r,0,6.3);x.fill()});if(!RM)requestAnimationFrame(fr)}sz();addEventListener("resize",()=>{sz();if(RM)fr(0)});fr(0)})();
 (function(){const p=$("#prog");function u(){const e=document.documentElement,m=e.scrollHeight-e.clientHeight;p.style.transform="scaleX("+(m>0?Math.min(1,e.scrollTop/m):0)+")"}addEventListener("scroll",u,{passive:true});addEventListener("resize",u);u()})();
+
+const lb=document.createElement("div");lb.id="lb";lb.hidden=true;lb.innerHTML='<button type="button" class="lbx" aria-label="Tutup">×</button><img alt=""><p></p>';document.body.append(lb);
+const closeLB=()=>{lb.hidden=true;lb.querySelector("img").removeAttribute("src")};
+lb.addEventListener("click",e=>{if(e.target===lb||e.target.closest(".lbx"))closeLB()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!lb.hidden)closeLB()});
+$("#root").addEventListener("click",e=>{const im=e.target.closest(".dkp");if(!im||admin)return;const src=im.getAttribute("src");if(!src)return;const cap=im.closest("figure")?.querySelector("figcaption")?.textContent||"";lb.querySelector("img").src=src;lb.querySelector("p").textContent=cap;lb.hidden=false});
+
 initMotion();render();initFB();setTimeout(()=>{if(!MU&&!admin)mAsk()},1200);
 
 </script>
