@@ -424,17 +424,17 @@ return h}
 
 const fe=u=>{const x=u.split(/[?#]/)[0].toLowerCase();const m=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/);if(m)return"https://drive.google.com/file/d/"+m[1]+"/preview";let g=u.match(/docs\.google\.com\/(document|presentation|spreadsheets)\/d\/([\w-]+)/);if(g)return"https://docs.google.com/"+g[1]+"/d/"+g[2]+(g[1]=="presentation"?"/embed":"/preview");if(/docs\.google\.com\/forms\//.test(u))return/embedded=true/.test(u)?u:u+(u.includes("?")?"&":"?")+"embedded=true";g=u.match(/drive\.google\.com\/drive\/(?:u\/\d+\/)?folders\/([\w-]+)/);if(g)return"https://drive.google.com/embeddedfolderview?id="+g[1]+"#grid";g=u.match(/(https:\/\/www\.canva\.com\/design\/[\w-]+\/[\w-]+)\/(?:view|watch)/);if(g)return g[1]+"/view?embed";g=u.match(/educaplay\.com\/learning-resources\/([\w-]+\.html)/);if(g)return"https://www.educaplay.com/game/"+g[1];if(/\.pdf$/.test(x))return navigator.pdfViewerEnabled?u:"https://docs.google.com/gview?embedded=1&url="+encodeURIComponent(u);if(/\.(docx?|pptx?|xlsx?)$/.test(x))return"https://view.officeapps.live.com/op/embed.aspx?src="+encodeURIComponent(u);return u};
 const lk=(x,u)=>{const e=u.split(/[?#]/)[0].toLowerCase(),c=x.c?`<div class="lkc">${esc(x.c)}</div>`:"";
-if(/\.(jpe?g|png|gif|webp|svg)$/.test(e))return c+`<img loading="lazy" src="${esc(u)}" alt="${esc(x.c)}">`;
+if(/\.(jpe?g|png|gif|webp|svg)$/.test(e))return c+`<img src="${esc(u)}" alt="${esc(x.c)}">`;
 if(/\.(mp4|webm)$/.test(e))return c+`<video controls src="${esc(u)}"></video>`;
-return c+`<iframe class="lkf" loading="lazy" src="${esc(fe(u))}" title="${esc(x.c||"Tautan")}" allow="fullscreen; autoplay" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe><div class="lkn" style="display:block">Jika kotak kosong, <a href="${esc(u)}" target="_blank" rel="noopener" style="color:var(--soft);text-decoration:underline">buka tautan di tab baru</a>.</div>`};
+return c+`<iframe class="lkf" src="${esc(fe(u))}" title="${esc(x.c||"Tautan")}" allow="fullscreen; autoplay" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>`};
 const ytSrc=u=>{let m=u.match(/[?&]v=([\w-]{11})/)||u.match(/(?:youtu\.be\/|\/embed\/|\/shorts\/|\/live\/|\/v\/)([\w-]{11})/);if(m)return"https://www.youtube.com/embed/"+m[1];m=u.match(/[?&]list=([\w-]+)/);return m?"https://www.youtube.com/embed/videoseries?list="+m[1]:""};
 const emb=(x,id,i)=>{const u=x.u||"";let m;
 if(x.k=="ln"){if(/youtu(\.be|be\.com)/.test(u)&&ytSrc(u))return emb({...x,k:"yt"},id,i);if(/instagram\.com\/(?:[\w.]+\/)?(p|reels?|tv)\//.test(u))return emb({...x,k:"ig"},id,i);if(/tiktok\.com/.test(u))return emb({...x,k:"tt"},id,i);return lk(x,u)}
 if(x.k=="txt")return`<p data-p="ex.${id}.${i}.u">${esc(u)}</p>`;
-if(x.k=="yt"){const s=ytSrc(u);return s?`<iframe loading="lazy" src="${s}" title="YouTube" allowfullscreen></iframe>`:lk(x,u)}
-if(x.k=="ig"){m=u.match(/instagram\.com\/(?:[\w.]+\/)?(p|reels?|tv)\/([\w-]+)/);if(m)return`<iframe class="ig" loading="lazy" src="https://www.instagram.com/${m[1]=="reels"?"reel":m[1]}/${m[2]}/embed" title="Instagram"></iframe>`;return"<p>Gunakan tautan postingan atau reel Instagram yang berbentuk …/p/kode atau …/reel/kode.</p>"}
-if(x.k=="tt"){m=u.match(/video\/(\d+)/);if(m)return`<iframe class="tt" loading="lazy" src="https://www.tiktok.com/embed/v2/${m[1]}" title="TikTok"></iframe>`;return"<p>Gunakan tautan lengkap TikTok yang berbentuk …/video/angka.</p>"}
-if(x.k=="up")return`<button class="fbtn" data-up="${id}:${i}">${esc(x.c||"Dokumen PDF")} <em>Ketuk untuk membuka</em></button><div class="fv"></div>`;if(x.k=="img")return`<img loading="lazy" src="${esc(x.u)}" alt="${esc(x.c)}">`;if(x.k=="pdf")return lk(x,u);
+if(x.k=="yt"){const s=ytSrc(u);return s?`<iframe src="${s}" title="YouTube" allowfullscreen></iframe>`:lk(x,u)}
+if(x.k=="ig"){m=u.match(/instagram\.com\/(?:[\w.]+\/)?(p|reels?|tv)\/([\w-]+)/);if(m)return`<iframe class="ig" src="https://www.instagram.com/${m[1]=="reels"?"reel":m[1]}/${m[2]}/embed" title="Instagram"></iframe>`;return"<p>Gunakan tautan postingan atau reel Instagram yang berbentuk …/p/kode atau …/reel/kode.</p>"}
+if(x.k=="tt"){m=u.match(/video\/(\d+)/);if(m)return`<iframe class="tt" src="https://www.tiktok.com/embed/v2/${m[1]}" title="TikTok"></iframe>`;return"<p>Gunakan tautan lengkap TikTok yang berbentuk …/video/angka.</p>"}
+if(x.k=="up")return`<button class="fbtn" data-up="${id}:${i}">${esc(x.c||"Dokumen PDF")} <em>Ketuk untuk membuka</em></button><div class="fv"></div>`;if(x.k=="img")return`<img src="${esc(x.u)}" alt="${esc(x.c)}">`;if(x.k=="pdf")return lk(x,u);
 return/^https?:\/\//i.test(u)?lk(x,u):"<p>Tautan tidak dikenali. Periksa kembali tautannya.</p>"};
 const exHTML=id=>{const a=C.ex[id]||[];return a.length?`<div class="ex">${a.map((x,i)=>`<div class="exi">${emb(x,id,i)}<button class="rm" data-xd="${id}:${i}" aria-label="Hapus">×</button></div>`).join("")}</div>`:""};
 const tbHTML=id=>{const a=C.al[id]||"";return`<div class="tb"><button data-ad="txt">+ Teks</button><button data-ad="ln">+ Tautan</button><button data-ad="yt">+ YouTube</button><button data-ad="ig">+ Instagram</button><button data-ad="tt">+ TikTok</button><button data-ad="pdf">+ PDF / File</button><button data-ad="upd">Unggah PDF</button><button data-ad="upi">Unggah gambar</button>${[["left","Rata kiri"],["center","Tengah"],["right","Rata kanan"],["justify","Kiri-kanan"]].map(([v,n])=>`<button data-al="${v}" class="${a==v?"on":""}">${n}</button>`).join("")}</div>`};
@@ -574,4 +574,3 @@ initMotion();render();initFB();setTimeout(()=>{if(!MU&&!admin)mAsk()},1200);
 </script>
 </body>
 </html>
-```[cite: 3]
