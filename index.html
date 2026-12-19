@@ -68,7 +68,7 @@ h3{font-weight:700;font-size:1.2rem;line-height:1.3}
 .clink{font-weight:700;font-size:1.2rem;text-decoration:none;overflow-wrap:anywhere}
 .clink[href]{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:6px}
 .clink[href]:hover{color:var(--soft)}
-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:36px 0 130px;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:36px 0 220px;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .06em .14em;margin:0 -.06em -.14em}
 .wi{display:inline-block;will-change:transform}
 .card,.tl li,.contacts li{will-change:transform}
@@ -426,7 +426,7 @@ const fe=u=>{const x=u.split(/[?#]/)[0].toLowerCase();const m=u.match(/drive\.go
 const lk=(x,u)=>{const e=u.split(/[?#]/)[0].toLowerCase(),c=x.c?`<div class="lkc">${esc(x.c)}</div>`:"";
 if(/\.(jpe?g|png|gif|webp|svg)$/.test(e))return c+`<img loading="lazy" src="${esc(u)}" alt="${esc(x.c)}">`;
 if(/\.(mp4|webm)$/.test(e))return c+`<video controls src="${esc(u)}"></video>`;
-return c+`<iframe class="lkf" loading="lazy" src="${esc(fe(u))}" title="${esc(x.c||"Tautan")}" allow="fullscreen; autoplay" allowfullscreen></iframe><div class="lkn">Jika kotak kosong, situs tujuan tidak mengizinkan ditampilkan di sini. Gunakan tautan Google Drive, Docs, Slides, Canva, atau PDF.</div>`};
+return c+`<iframe class="lkf" loading="lazy" src="${esc(fe(u))}" title="${esc(x.c||"Tautan")}" allow="fullscreen; autoplay" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe><div class="lkn" style="display:block">Jika kotak kosong, <a href="${esc(u)}" target="_blank" rel="noopener" style="color:var(--soft);text-decoration:underline">buka tautan di tab baru</a>.</div>`};
 const ytSrc=u=>{let m=u.match(/[?&]v=([\w-]{11})/)||u.match(/(?:youtu\.be\/|\/embed\/|\/shorts\/|\/live\/|\/v\/)([\w-]{11})/);if(m)return"https://www.youtube.com/embed/"+m[1];m=u.match(/[?&]list=([\w-]+)/);return m?"https://www.youtube.com/embed/videoseries?list="+m[1]:""};
 const emb=(x,id,i)=>{const u=x.u||"";let m;
 if(x.k=="ln"){if(/youtu(\.be|be\.com)/.test(u)&&ytSrc(u))return emb({...x,k:"yt"},id,i);if(/instagram\.com\/(?:[\w.]+\/)?(p|reels?|tv)\//.test(u))return emb({...x,k:"ig"},id,i);if(/tiktok\.com/.test(u))return emb({...x,k:"tt"},id,i);return lk(x,u)}
@@ -446,7 +446,7 @@ function initMotion(){if(!window.gsap||RM)return;gsap.registerPlugin(ScrollTrigg
 function split(el){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(n=>{if(!n.nodeValue.trim())return;const f=document.createDocumentFragment();n.nodeValue.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p))f.append(" ");else{const a=document.createElement("span"),b=document.createElement("span");a.className="w";b.className="wi";b.textContent=p;a.append(b);f.append(a)}});n.replaceWith(f)})}
 function anim(){if(!window.gsap||RM)return;ScrollTrigger.getAll().forEach(t=>t.kill());const M=window.Motion;
 if(!admin)document.querySelectorAll("#root h1,#root h2,#root h3").forEach(h=>{split(h);gsap.from(h.querySelectorAll(".wi"),{yPercent:115,opacity:0,duration:.7,stagger:.07,ease:"power3.out",scrollTrigger:{trigger:h,start:"top 90%",once:true}})});
-document.querySelectorAll("#root .pn,#root .stat,#root .mem,#root .step").forEach(c=>{c.style.opacity=0;
+document.querySelectorAll("#root .pn,#root .stat,#root .mem,#root .step").forEach(c=>{if(admin){c.style.opacity=1;return}c.style.opacity=0;
 const go=()=>M?M.animate(c,{opacity:1,y:[36,0]},{duration:.7,ease:[.22,1,.36,1]}):gsap.fromTo(c,{y:36},{opacity:1,y:0,duration:.7,ease:"power3.out"});
 if(M&&M.inView)M.inView(c,()=>{go()},{amount:.12});else ScrollTrigger.create({trigger:c,start:"top 92%",once:true,onEnter:go});
 if(M&&M.hover)M.hover(c,()=>{M.animate(c,{y:-5},{duration:.25});return()=>M.animate(c,{y:0},{duration:.3})});else{c.onmouseenter=()=>gsap.to(c,{y:-5,duration:.25});c.onmouseleave=()=>gsap.to(c,{y:0,duration:.3})}})}
@@ -574,3 +574,4 @@ initMotion();render();initFB();setTimeout(()=>{if(!MU&&!admin)mAsk()},1200);
 </script>
 </body>
 </html>
+```[cite: 3]
